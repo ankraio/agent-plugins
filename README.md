@@ -5,7 +5,7 @@ The [Ankra](https://ankra.ai) plugin for [Cursor](https://cursor.com/marketplace
 For Claude Code, run this in a terminal:
 
 ```sh
-claude plugin install ankra --marketplace ankraio/cursor-plugin
+claude plugin install ankra --marketplace ankraio/agent-plugins
 ```
 
 Using the plugin: see [plugins/ankra/README.md](plugins/ankra/README.md).

@@ -8,7 +8,7 @@
     "email": "hello@ankra.ai"
   },
   "homepage": "https://ankra.ai",
-  "repository": "https://github.com/ankraio/cursor-plugin",
+  "repository": "https://github.com/ankraio/agent-plugins",
   "license": "Apache-2.0",
   "keywords": [
     "ankra",
