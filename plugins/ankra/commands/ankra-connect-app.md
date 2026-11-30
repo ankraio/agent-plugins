@@ -1,6 +1,6 @@
 ---
 name: ankra-connect-app
-description: Connect an application to an existing platform service and its secrets (LiteLLM, Harbor, a database, an internal API)
+description: "Connect an application to an existing platform service and its secrets (LiteLLM, Harbor, a database, an internal API)"
 ---
 
 Connect the application the user names to a service that already runs in this

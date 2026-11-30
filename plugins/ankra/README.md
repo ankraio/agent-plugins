@@ -27,12 +27,7 @@ Ask the agent "which Ankra clusters do I have?" to check the connection. In Clau
 
 1. Install the plugin from the Cursor Marketplace.
 2. The first time the `ankra` MCP server connects, Cursor opens a browser window. Sign in to Ankra and pick the organisation the agent should work in. If the server shows as off, turn it on under **Cursor Settings > MCP**.
-3. Optional, recommended: install the Ankra CLI, which the skills use for many operations.
-
-   ```bash
-   brew install ankraio/tap/ankra    # or: bash <(curl -sL https://github.com/ankraio/ankra-cli/releases/latest/download/install.sh)
-   ankra login
-   ```
+3. Optional, recommended: install the Ankra CLI, which the skills use for many operations. Follow the [installation instructions](https://docs.ankra.ai/integrations/ankra-cli#installation), then sign in with `ankra login`.
 
 Ask the agent "which Ankra clusters do I have?" to check the connection.
 
