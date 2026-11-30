@@ -2,7 +2,7 @@
 # Brings the plugin up to an ankra-cli release without a locally installed CLI.
 #
 # Resolves the release (the argument, or ankra-cli's latest stable release),
-# exits early when plugins/ankra/SOURCE already names it, otherwise downloads
+# exits early when plugins/ankra/SOURCE.txt already names it, otherwise downloads
 # that release's `ankra` binary, verifies it against the published .sha256,
 # runs scripts/sync-from-cli.sh with it, bumps the plugin's minor version and
 # runs the Cursor validator. The scheduled workflow .github/workflows/sync-from-cli.yml
@@ -35,7 +35,7 @@ if ! [[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
 	exit 1
 fi
 
-current="$(awk 'NR == 1 { print $2 }' "$plugin/SOURCE")"
+current="$(awk 'NR == 1 { print $2 }' "$plugin/SOURCE.txt")"
 output tag "$tag"
 if [ "$tag" = "$current" ]; then
 	echo "plugin already built from ankra-cli $tag; nothing to sync"

@@ -1,6 +1,6 @@
 ---
 name: ankra-profile
-description: Capture a working cluster stack as a reusable, parameterised stack profile for the fleet
+description: "Capture a working cluster stack as a reusable, parameterised stack profile for the fleet"
 ---
 
 Turn a stack that works on one cluster into a reusable stack profile other clusters

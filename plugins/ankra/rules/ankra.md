@@ -8,7 +8,7 @@ alwaysApply: false
 Ankra (https://ankra.ai) manages the Kubernetes clusters this rule applies to. Two ways to reach it:
 
 - **The `ankra` MCP server** this plugin connects (`https://platform.ankra.app/api/v1/mcp`). It signs in through the browser the first time a tool is used, and the token is bound to one Ankra organisation. Start with `list_clusters`; cluster-scoped tools take its `cluster_id`.
-- **The `ankra` CLI**, when installed (`brew install ankraio/tap/ankra`, then `ankra login`). The skills below are written around it.
+- **The `ankra` CLI**, when installed (see https://docs.ankra.ai/integrations/ankra-cli#installation, then `ankra login`). The skills below are written around it.
 
 How to work:
 

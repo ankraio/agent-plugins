@@ -1,6 +1,6 @@
 ---
 name: ankra-triage
-description: Investigate a failing workload, deployment, or Ankra operation and propose the fix
+description: "Investigate a failing workload, deployment, or Ankra operation and propose the fix"
 ---
 
 Triage what is broken on the Ankra-managed cluster the user names. Read the

@@ -1,6 +1,6 @@
 ---
 name: ankra-promote
-description: Promote a verified change from dev or staging to production across one or many clusters
+description: "Promote a verified change from dev or staging to production across one or many clusters"
 ---
 
 Promote a change that is already verified in a lower environment to the next one,

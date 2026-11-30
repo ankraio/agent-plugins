@@ -20,11 +20,11 @@ plugins/ankra/
   .claude-plugin/plugin.json      Claude Code plugin manifest
   mcp.json                        the hosted Ankra MCP server for Cursor (browser sign-in)
   .mcp.json                       the same server for Claude Code
-  rules/ankra.mdc                 when and how to work through Ankra (Cursor only)
+  rules/ankra.md                  when and how to work through Ankra (Cursor only)
   skills/                         generated from ankra-cli, do not edit here
   commands/                       generated from ankra-cli, do not edit here
   assets/logo.svg
-  SOURCE                          the ankra-cli release the skills and commands came from
+  SOURCE.txt                      the ankra-cli release the skills and commands came from
 scripts/
   sync-from-cli.sh                regenerate skills and commands
   sync-latest-release.sh          download, verify and sync a release (used by the scheduled workflow)

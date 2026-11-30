@@ -1,6 +1,6 @@
 ---
 name: ankra-ship-service
-description: Ship the code in this repository to a live, verified deployment on Ankra Pipelines and wire day 2
+description: "Ship the code in this repository to a live, verified deployment on Ankra Pipelines and wire day 2"
 ---
 
 Take the service in the current repository (or the path the user names) from source

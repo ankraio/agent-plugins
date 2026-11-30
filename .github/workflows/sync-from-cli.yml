@@ -6,7 +6,7 @@ name: Sync from ankra-cli release
 # long-lived secret exists for it. ankra-cli is public; reading its releases
 # needs no credential.
 #
-# When ankra-cli has a newer stable release than plugins/ankra/SOURCE names,
+# When ankra-cli has a newer stable release than plugins/ankra/SOURCE.txt names,
 # scripts/sync-latest-release.sh downloads that release's binary, verifies its
 # checksum, regenerates the skills and commands, bumps the plugin version and
 # runs the Cursor validator. This job then pushes the result to the bot-owned

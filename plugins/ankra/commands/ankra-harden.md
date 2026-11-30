@@ -1,6 +1,6 @@
 ---
 name: ankra-harden
-description: Run a security pass over an Ankra organisation: tokens, access grants, secrets, and image findings
+description: "Run a security pass over an Ankra organisation: tokens, access grants, secrets, and image findings"
 ---
 
 Review the security posture of the Ankra organisation the user names and report

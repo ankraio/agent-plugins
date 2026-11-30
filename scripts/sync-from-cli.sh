@@ -42,7 +42,7 @@ for file in "$work/render/.cursor/commands"/*.md; do
 		"$file" >"$plugin/commands/$name.md"
 done
 
-cat >"$plugin/SOURCE" <<EOF
+cat >"$plugin/SOURCE.txt" <<EOF
 ankra-cli $tag
 commit $commit
 EOF

@@ -1,6 +1,6 @@
 ---
 name: ankra-new-cluster
-description: Stand up a new Ankra cluster: provider, region, instance family, GitOps, ingress, DNS and TLS
+description: "Stand up a new Ankra cluster: provider, region, instance family, GitOps, ingress, DNS and TLS"
 ---
 
 Stand up a cluster on Ankra for the user, from the provider choice through to a
