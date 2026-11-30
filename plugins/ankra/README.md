@@ -15,7 +15,7 @@ You need an Ankra account. Sign up at [ankra.ai](https://ankra.ai).
 1. Install the plugin from a terminal:
 
    ```sh
-   claude plugin install ankra --marketplace ankraio/cursor-plugin
+   claude plugin install ankra --marketplace ankraio/agent-plugins
    ```
 
 2. Start `claude`, run `/mcp`, pick `ankra` and choose **Authenticate**. Sign in to Ankra in the browser and pick the organisation the agent should work in.

@@ -9,7 +9,7 @@
     "url": "https://ankra.ai"
   },
   "homepage": "https://ankra.ai",
-  "repository": "https://github.com/ankraio/cursor-plugin",
+  "repository": "https://github.com/ankraio/agent-plugins",
   "license": "Apache-2.0",
   "keywords": [
     "ankra",
@@ -25,7 +25,7 @@
   ],
   "icon": "./assets/logo.svg",
   "documentationUrl": "https://docs.ankra.ai/integrations/agent-skills",
-  "supportUrl": "https://github.com/ankraio/cursor-plugin/issues",
+  "supportUrl": "https://github.com/ankraio/agent-plugins/issues",
   "privacyPolicyUrl": "https://ankra.ai/privacy",
   "termsOfServiceUrl": "https://ankra.ai/terms"
 }
