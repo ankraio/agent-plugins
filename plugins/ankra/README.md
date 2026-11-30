@@ -10,6 +10,16 @@ The plugin gives the agent three things:
 
 You need an Ankra account. Sign up at [ankra.ai](https://ankra.ai).
 
+## Ankra AI writes some answers
+
+Some of what this plugin reaches passes your request to **Ankra AI**, a separate AI model service run by **Ankra AB**, and returns the answer Ankra AI writes instead of one your own assistant writes:
+
+- the MCP tool `dispatch_subworker`, which hands a task to an Ankra AI agent;
+- Ankra's AI agents and `ankra chat` (the `ankra-ai-agents` skill);
+- the analysis Ankra AI writes when an alert fires, which the alert and investigation tools return.
+
+Ankra AI's model calls go through Ankra's AI sub-processors, OpenRouter (routing) and Groq (inference), unless your organisation brings its own model provider key, in which case they go to the provider you chose. Your data is not used to train models. Details: [ankra.ai/trust](https://ankra.ai/trust) and [ankra.ai/privacy](https://ankra.ai/privacy), section 5.
+
 ## Setup in Claude Code
 
 1. Install the plugin from a terminal:
