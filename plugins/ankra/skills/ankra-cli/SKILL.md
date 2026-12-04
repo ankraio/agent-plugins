@@ -73,7 +73,7 @@ exits 3 saying so and everything else works as before.
 | Managed services, image registry | `ankra services ...`, `ankra registry projects\|robots\|storage ...` | `ankra-app-integrations`, `ankra-applications` |
 | Reusable parameterised stacks | `ankra stack-profiles ...` | `ankra-stack-profiles` |
 | Cloud clusters Ankra provisions | `ankra cluster hetzner\|ovh\|upcloud\|digitalocean\|scaleway\|ankracloud\|aws\|proxmox\|morpheus ...` (incl. `etcd members\|remove`, `os-patches status\|plan\|run\|policy\|node-policy`), `ankra cluster scale\|upgrade\|node-group\|power-schedules\|mesh ...` | `ankra-cloud-clusters` |
-| Provider-managed Kubernetes | `ankra cluster managed ...` | `ankra-managed-kubernetes` |
+| Provider-managed Kubernetes | `ankra cluster managed ... --provider doks\|uks\|gke\|ovh_mks\|aks\|eks\|kapsule\|ankracloud_k8s\|transip` (`transip` is a closed beta behind the `transip_provider` feature flag; until it is on for your organisation the commands answer not found) | `ankra-managed-kubernetes` |
 | A playground cluster to try things | `ankra cluster playground create\|status\|destroy` | `ankra-getting-started` |
 | Domains and DNS | `ankra cluster domain`, `ankra org domain\|dns\|custom-dns-zones\|cloudflare ...`, `ankra cluster custom-dns-zones` | `ankra-domains-dns` |
 | Helm chart sources | `ankra helm registries\|credentials ...`, `ankra charts` | `ankra-helm-registries` |
@@ -87,7 +87,7 @@ exits 3 saying so and everything else works as before.
 | AI provider, your own AI keys, tools, runs, board, memories | `ankra ai ...`, `ankra ai keys ...`, `ankra org mcp-servers ...`, `ankra agents ...`, `ankra tickets ...`, `ankra chat` | `ankra-ai-agents` |
 | Tokens, roles, cluster access | `ankra tokens create\|list\|rotate\|revoke\|delete` (`--service` for service accounts, `--project` to pin one to a project), `ankra org members\|roles\|invite`, `ankra cluster access grant\|list\|revoke\|elevate`, `ankra org access-policy get`, `ankra org oidc-trust` | `ankra-security` |
 | Projects (scope beneath the organisation) | `ankra project list\|current\|switch\|create\|get\|rename\|delete\|members\|move`, global `--project`, `ankra cost ... --all-projects`, `ankra cost object project`, `ankra org usage --group-by project` | `ankra-security`, `ankra-platform-principles` |
-| Credentials | `ankra credentials ...` | `ankra-security` |
+| Credentials | `ankra credentials ...` (`ankra credentials transip create\|list` takes the private key from `--private-key-file` or `--private-key-stdin`, never a flag value; closed beta like `--provider transip`) | `ankra-security`, `ankra-managed-kubernetes` |
 | Audit trail (who did what, agents included) | `ankra org audit-logs list\|export`, `ankra cluster audit-logs [cluster]` (CLI v0.73.0) | `ankra-security` |
 | Connecting an AI client or Slack | `ankra mcp connect --client claude-code\|cursor\|codex`, `ankra mcp token`, `ankra slack connect\|status` | below |
 | Vulnerabilities, CVEs, compliance | `ankra security overview\|findings\|clusters\|compliance\|dispositions ...` | `ankra-security` |
@@ -436,8 +436,9 @@ flagged request anyway. Attach the evidence (operations output, logs) rather tha
 ankra cost summary                       # fleet rollup: projected month end, month to date, run rate, by provider, costliest clusters
 ankra cost savings                       # savings levers per cluster (right-size idle, reduce unallocated, off-hours schedule) with their monthly saving, the total counting each cluster once at its best; unpriced and stale clusters; waste summary
 ankra cost cluster prod-eu               # one cluster: breakdown by component, namespace allocation, daily trend
-ankra cost settings get                  # display currency, effective discount, network egress estimate
-ankra cost settings set --currency eur --discount 12.5   # admins only; only the flags you pass change
+ankra cost settings get                  # display currency, the discount of each provider account and Everything else, network egress estimate
+ankra cost settings set --account-discount "hetzner main=20"   # admins only; one account's discount ("<account>=none" clears it); only the flags you pass change
+ankra cost settings set --currency eur --discount 12.5   # --discount is Everything else: clusters priced through no provider account
 ankra cost namespaces prod-eu            # cost per namespace; `cost object` for one stack, application or credential
 ankra cost trend                         # how the run rate moved, with `cost events` for why
 ankra cost budgets list                  # monthly budgets (set, delete)
