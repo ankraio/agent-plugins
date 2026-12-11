@@ -97,7 +97,8 @@ exits 3 saying so and everything else works as before.
 | Host deploy targets (machines, not clusters) | `ankra targets ...`, `ankra deployments ...` | `ankra-applications` |
 | Cloud cost and Ankra usage | `ankra cost ...`, `ankra org usage\|limits\|billing standing\|billing wallet` | below |
 | Heavy local commands in a workspace pod | `ankra exec`, `ankra workspace up\|status\|down`, `ankra dev install\|mode\|status` | below |
-| Sharing a page at a public URL | `ankra canvas publish\|list\|unpublish` | below |
+| Storyboards and static design previews | `ankra pages deploy` | `ankra-page-handoff`, `ankra-pages` |
+| Publishing an Ankra canvas | `ankra canvas publish\|list\|unpublish` | below |
 | Saved canvases, their revisions and comments | `ankra canvas library\|get\|create\|update\|delete`, `ankra canvas revisions\|comments ...` | below |
 | Agent skills for assistants | `ankra skills install\|list\|clients\|uninstall` | below |
 | Support requests | `ankra support create\|list\|get\|comment\|attach\|close` | below |
@@ -277,6 +278,9 @@ rendered away by the next upgrade, the second replaces the tolerations the insta
 ankra cluster logs-ship status                   # on/off, platform availability, whether the agent follows it
 ankra cluster logs-ship enable --yes             # opt in: ship every running container's log lines to Ankra (kept 7 days)
 ankra cluster logs-ship disable                  # opt out; no confirmation needed
+ankra org hosted-logs show                       # this month's log text against the free 5 GB, paused or not, paid logs setting
+ankra org hosted-logs set --paid --limit 20      # paid logs up to EUR 20 a month (agrees to a charge: asks; --yes in scripts)
+ankra org hosted-logs set --paid=false           # paid logs off: sending pauses at the free 5 GB; no confirmation
 ```
 
 Ankra restarts a NotReady control plane node through the cloud provider when the other control
@@ -342,6 +346,15 @@ before passing `--yes`. `status` names an agent that does not follow the switch 
 with `ankra cluster agent upgrade`; or opted out locally with `logs_ship.enabled: false` in its Helm
 values) and a platform where hosted logging is not live yet (the switch is stored, nothing ships
 until it is).
+
+Hosted logs are included until 31 December 2026. From 1 January 2027, 5 GB of log text a month is
+free per organisation, then EUR 0.25 per GB, kept 7 days; at the free 5 GB sending pauses for the
+rest of the month unless someone with `billing.manage` turns on paid logs with a monthly limit, and
+a notice goes out at 80% and 100%. `logs-ship status` and `org hosted-logs show` say when the organisation is paused and
+why. Turning paid logs on agrees to a charge (log text the month already sent above the free 5 GB
+counts toward it) and needs `billing.manage`: never pass `--yes` to `org hosted-logs set --paid`
+without the user's explicit go-ahead and the limit they chose. Built-in metrics are included in
+every plan.
 
 ## Migrating a Docker deployment
 
@@ -461,6 +474,7 @@ syncing) - never zeros. Add `-o json` to script against the same document the po
 ankra exec -- go test ./...              # a heavy command for this checkout, run in its Ankra Workspace pod
 ankra workspace up --wait                # bring the workspace up ahead of time (status, down)
 ankra dev install                        # shims so plain go test / golangci-lint / pnpm typecheck go to the workspace
+ankra pages deploy ./site --site report --access organisation  # share a static build with the team
 ankra canvas publish report.html         # an HTML, SVG or Markdown page at a public, unguessable URL (list, unpublish)
 ankra canvas library                     # the saved canvases you can see (get --content, create, update, delete, revisions, comments)
 ankra skills install                     # these skills plus the /ankra-* workflow commands, into every assistant found

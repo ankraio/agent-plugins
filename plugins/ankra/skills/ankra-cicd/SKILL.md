@@ -68,7 +68,8 @@ agent runs pipeline workers (`ankra cluster agent ci set --workers 2 --cluster <
 Git credential reaches the repository. A playground cluster has no StorageClass and cannot host CI
 steps. More CI capacity than one cluster's quota: list more clusters in the organisation's CI pool
 (`ankra org ci-settings pool add <cluster>`); runs are spread to the least-loaded member and never
-move once started. An `unknown command` is an old binary — `ankra upgrade`, never an absent feature.
+move once started. To fill one cluster before another, give it a higher `--priority`. An `unknown
+command` is an old binary — `ankra upgrade`, never an absent feature.
 
 ## 2. A bare repository: connect it
 
@@ -270,7 +271,7 @@ Ankra's rule is **logic is open, authority is closed.** Anyone may change what a
 branch; the *protected sections* — `permissions`, `secrets`, `credentials`, `on.pull_request.fork_policy`,
 the `services` catalog, `defaults.network` above `egress-https`, and per stage: `network: services`,
 `runs_on` (`cluster`, `node_selector`, `tolerations`, `runtime_class`; not `arch`, a build target a pull
-request may change), `resources`, `timeout`, `cache`, `with`, gate/approval roles, `publish.promote_from`, `kind: external`, agent
+request may change), `resources`, `timeout`, `cache`, `with`, gate/approval roles, `publish.promote_from`, `publish.registry_project`, `kind: external`, agent
 mode — come only from the **default-branch definition an administrator approved**. This is what stops
 a pull request from granting itself a credential or moving its own pod onto a privileged node pool.
 
@@ -458,8 +459,14 @@ default; `teardown: on_success` keeps a failed leg's cluster for debugging until
       services: [{ postgres: "${{ matrix.postgres }}" }]
       deploy: build-under-test        # or { artifact: <build|publish stage>, port: 8080, env: {...} }
       test: { image: golang:1.26, run: "go test ./e2e/...", timeout: "30m" }
-      # plan (smallest by default), zone, teardown: always|on_success, max_lifetime: 2h (max 6h)
+      # plan (smallest by default), zone, disk_tier: local-nvme|standard|maxiops|hdd (zone default by default),
+      # teardown: always|on_success, max_lifetime: 2h (max 6h)
 ```
+
+`disk_tier` puts every server's root disk (bastion, control plane, worker) on that Ankra Cloud
+storage tier; anything else fails `ankra pipeline validate`. When a leg without it fails with "The
+requested storage is not available in this zone right now", the zone's default tier is full: set
+`disk_tier: standard` (Ankra Storage). The platform suggests it but never switches tier on its own.
 
 The tests get `ANKRA_TEST_ENVIRONMENT_URL`, `ANKRA_KUBERNETES_VERSION`, and with a PostgreSQL
 service `DATABASE_URL` and `ANKRA_POSTGRES_VERSION`. Limits: six live environment clusters per
