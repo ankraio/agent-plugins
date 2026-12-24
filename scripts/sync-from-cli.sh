@@ -46,6 +46,9 @@ for file in "$work/render/.cursor/commands"/*.md; do
 		"$file" >"$plugin/commands/$name.md"
 done
 
+# Wording a plugin may not carry, although the CLI's own skills may.
+node "$root/scripts/plugin-wording.mjs"
+
 cat >"$plugin/SOURCE.txt" <<EOF
 ankra-cli $tag
 commit $commit

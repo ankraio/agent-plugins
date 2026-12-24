@@ -82,7 +82,7 @@ Keep the token out of project files that are committed. A token is bound to the 
 | Start here | `ankra-platform-principles`, `ankra-getting-started`, `ankra-cli` |
 | Clusters | `ankra-cloud-clusters`, `ankra-managed-kubernetes`, `ankra-import-cluster`, `ankra-domains-dns`, `ankra-backups` |
 | Stacks and GitOps | `ankra-stacks-addons`, `ankra-stack-profiles`, `ankra-gitops`, `ankra-helm-registries`, `ankra-sops-secrets`, `ankra-terraform` |
-| Applications and CI/CD | `ankra-ship`, `ankra-applications`, `ankra-cicd`, `ankra-app-integrations`, `ankra-migrate` |
+| Applications and CI/CD | `ankra-ship`, `ankra-applications`, `ankra-cicd`, `ankra-app-integrations`, `ankra-migrate`, `ankra-one-click-deploy`, `ankra-pages` |
 | Operations | `ankra-troubleshooting`, `ankra-observability`, `ankra-alerts-webhooks` |
 | Security and AI | `ankra-security`, `ankra-ai-agents`, `ankra-ai-gateway` |
 
