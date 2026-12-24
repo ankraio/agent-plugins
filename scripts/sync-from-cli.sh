@@ -34,6 +34,10 @@ rm -rf "$plugin/skills" "$plugin/commands"
 cp -R "$work/render/.cursor/skills" "$plugin/skills"
 mkdir -p "$plugin/commands"
 
+# agents/openai.yaml is Codex metadata; neither Cursor nor Claude Code reads it.
+find "$plugin/skills" -path '*/agents/openai.yaml' -type f -delete
+find "$plugin/skills" -type d -name agents -empty -delete
+
 # Cursor plugin commands need a `name` in their frontmatter; the CLI renders
 # only `description`, so derive the name from the file name.
 for file in "$work/render/.cursor/commands"/*.md; do

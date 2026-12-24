@@ -29,7 +29,7 @@ Ankra AI's model calls go through Ankra's AI sub-processors, OpenRouter (routing
    ```
 
 2. Start `claude`, run `/mcp`, pick `ankra` and choose **Authenticate**. Sign in to Ankra in the browser and pick the organisation the agent should work in.
-3. Optional, recommended: install the Ankra CLI, as in the Cursor steps below.
+3. Optional, recommended: install the Ankra CLI yourself, as in the Cursor steps below. The plugin never installs or updates it for you: when the CLI is missing or too old, the agent says so and links the install page.
 
 Ask the agent "which Ankra clusters do I have?" to check the connection. In Claude Code the slash commands below carry the plugin's prefix, for example `/ankra:ankra-triage`.
 
@@ -37,7 +37,7 @@ Ask the agent "which Ankra clusters do I have?" to check the connection. In Clau
 
 1. Install the plugin from the Cursor Marketplace.
 2. The first time the `ankra` MCP server connects, Cursor opens a browser window. Sign in to Ankra and pick the organisation the agent should work in. If the server shows as off, turn it on under **Cursor Settings > MCP**.
-3. Optional, recommended: install the Ankra CLI, which the skills use for many operations. Follow the [installation instructions](https://docs.ankra.ai/integrations/ankra-cli#installation), then sign in with `ankra login`.
+3. Optional, recommended: install the Ankra CLI yourself. The skills use it for many operations. Follow the [installation instructions](https://docs.ankra.ai/integrations/ankra-cli#installation), then sign in with `ankra login`.
 
 Ask the agent "which Ankra clusters do I have?" to check the connection.
 
