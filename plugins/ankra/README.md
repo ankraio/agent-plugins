@@ -20,6 +20,10 @@ Some of what this plugin reaches passes your request to **Ankra AI**, a separate
 
 Ankra AI's model calls go through Ankra's AI sub-processors, OpenRouter (routing) and Groq (inference), unless your organisation brings its own model provider key, in which case they go to the provider you chose. Your data is not used to train models. Details: [ankra.ai/trust](https://ankra.ai/trust) and [ankra.ai/privacy](https://ankra.ai/privacy), section 5.
 
+## What leaves your machine
+
+The MCP server receives what the agent passes to its tools. With the Ankra CLI installed, `ankra exec` sends your worktree, without ignored files, to your organisation's Ankra Workspace and runs a command there, and `ankra pages deploy` and `ankra canvas publish` publish the files you name. The skills tell the agent to ask you before the first `ankra exec` and to publish only when you ask.
+
 ## Setup in Claude Code
 
 1. Install the plugin from a terminal:

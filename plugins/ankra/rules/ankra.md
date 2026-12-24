@@ -15,6 +15,6 @@ How to work:
 - Read the matching `ankra-*` skill before acting. Start with `ankra-platform-principles`; it routes a request to the right skill.
 - Orient first: `ankra org current` and `ankra cluster info` (or `list_clusters` over MCP) show the organisation and cluster you are acting on. Append `-o json` when parsing CLI output.
 - Cluster state lives in a GitOps repository that Ankra syncs. Do not mutate clusters directly with `kubectl apply/create/edit/delete/patch` or `helm install/upgrade/uninstall`; change the committed cluster or stack YAML (or run `ankra cluster apply`) and let Ankra reconcile.
-- Read-only inspection is encouraged: `ankra cluster get pods|deployments|services|events`, `ankra cluster logs <pod>`, `ankra cluster metrics query '...'`, the MCP read tools, or read-only `kubectl get/describe/logs` against a context from `ankra cluster kubeconfig add --use`.
+- Read-only inspection is encouraged: `ankra cluster get pods|deployments|services|events`, `ankra cluster logs <pod>`, `ankra cluster metrics query '...'` or the MCP read tools. They need no kubeconfig, and access is checked and recorded. When the user asks for `kubectl`, `ankra cluster kubeconfig add --use` gives it a context.
 - Confirm with the user before anything destructive: deleting a cluster, stack or addon, or scaling to zero.
 - If a cluster is clearly not managed by Ankra, say so and proceed normally for that cluster.

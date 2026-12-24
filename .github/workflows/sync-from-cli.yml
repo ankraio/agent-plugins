@@ -41,6 +41,7 @@ jobs:
     permissions:
       contents: write
       pull-requests: write
+      issues: write
     env:
       BRANCH: sync/ankra-cli-release
     steps:
@@ -58,6 +59,23 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ inputs.tag }}
         run: scripts/sync-latest-release.sh "$TAG"
+
+      # A changed passage in the CLI's skills stops the sync on purpose
+      # (scripts/plugin-wording.mjs). Without this the plugin would stay on the
+      # old release and only the last editor of the schedule would hear of it.
+      - name: Say that the sync stopped
+        if: failure() && !inputs.dry_run
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          title="The sync from ankra-cli stopped"
+          open="$(gh issue list --state open --limit 200 --json number,title --jq "[.[] | select(.title == \"$title\")][0].number // empty")"
+          if [ -n "$open" ]; then
+            echo "already reported in #$open"
+          else
+            gh issue create --title "$title" --body "The plugin stays on its current release until this is fixed. The reason is in the log: $RUN_URL. For a line that starts with \`plugin wording:\`, read the skill again and update \`scripts/plugin-wording.mjs\`."
+          fi
 
       - name: Open or update the pull request
         if: steps.sync.outputs.changed == 'true' && !inputs.dry_run
