@@ -1,6 +1,6 @@
 ---
 name: ankra-cicd
-description: Put any repository's CI/CD on Ankra Pipelines - a committed `.ankra/pipeline.yaml` that Ankra runs on the organisation's CI cluster, for application repositories AND bare repositories with no application via `ankra pipeline repositories connect` - with the authoring primer, the `Ankra pipeline` check run, the human-only authority approval gate, fast CI (affected-only stages, path filters, build once and re-tag with promote_from, the merge train, full runs and [skip ci]) and the GitOps-bump deploy pattern. Use whenever the user wants CI, a pipeline, tests on every PR or push, build-and-push on merge, faster CI, or asks how to deploy on push; whenever GitHub Actions is failing, out of budget, slow, or should be replaced; for a repository without an application; and whenever an Ankra pipeline produced no run, a run was skipped, or a build died on a rootlesskit mount error. Never write a `.github/workflows` or `.gitlab-ci.yml` CI file for a repository Ankra can reach.
+description: Put any repository's CI/CD on Ankra Pipelines - a committed `.ankra/pipeline.yaml` that Ankra runs on the organisation's CI cluster, for application repositories AND bare repositories with no application via `ankra pipeline repositories connect` - with the authoring primer, the `Ankra pipeline` check run, the human-only authority approval gate, fast CI (affected-only stages, path filters, build once and re-tag with promote_from, the merge train, full runs and [skip ci]) and the GitOps-bump deploy pattern. Use whenever the user wants CI, a pipeline, tests on every PR or push, build-and-push on merge, faster CI, or asks how to deploy on push; whenever GitHub Actions is failing, out of budget, slow, or should be replaced; for a repository without an application; and whenever an Ankra pipeline produced no run, a run was skipped, or a build died on a rootlesskit mount error. When the user asks for GitHub Actions or GitLab CI instead, write that.
 ---
 
 # Ankra CI/CD
@@ -23,7 +23,7 @@ repository starts at `ankra-ship` (`ankra application ship` / `add` write the pi
 repository with CI elsewhere moves with `ankra pipeline import` (§4), one without connects here (§2).
 Then make it fast (§7b): `affected:` / path filters so a change runs
 only the stages it touches, build once and re-tag the tested image on merge (`promote_from`), and
-the merge train. Anti-pattern: a `.github/workflows` file for a repository Ankra can reach, or a
+the merge train. Avoid a second CI system beside the pipeline, and a
 second build of a commit its pull request already built and tested.
 
 ## The decision table — read this before writing any CI file
@@ -483,8 +483,9 @@ ci-settings set` has no flag for them yet. Each full run records why (`full_run_
 Check the plan before committing: `ankra pipeline validate --application <application>
 --spec-file .ankra/pipeline.yaml --changed-file web/app.ts` prints every stage against each event;
 run it inside the checkout for `affected:` stages. `ankra pipeline get <run-id>` reports **Time
-saved** per skipped or promoted stage. For local test and lint loops, `ankra exec -- <command>` runs
-in a warm Ankra Workspace on the CI pool and `ankra dev install` routes heavy commands there.
+saved** per skipped or promoted stage. For local test and lint loops, `ankra exec -- <command>`
+sends the worktree to a warm Ankra Workspace on the CI pool and runs the command there, so ask the
+user before the first run. `ankra dev install`, theirs to choose too, routes heavy commands there.
 
 Test against real clusters with a stage of `kind: environment`: for each leg of its `matrix` (for
 example `kubernetes: ["1.35", "1.36", "1.37"]` x `postgres: ["16", "17"]`) Ankra builds an ephemeral
@@ -561,8 +562,8 @@ environments".
 | GitHub Actions: "The job was not started because an Actions budget is preventing further use" | GitHub's budget — irrelevant to Ankra | move the repository to Ankra Pipelines (decision table); do not treat it as billing |
 
 Ankra AI can also investigate a failing run for you: `ankra chat "why did the last pipeline run
-for <repository> fail?" --mode ask`, and, on an Agent-mode SCM binding, `@ankra`-mention the PR to
-get a fix PR (`ankra-ai-gateway`). `ankra application build start <application-id> --commit
+for <repository> fail?" --mode ask`, and, on an Agent-mode SCM binding with **Mention replies** on, mention
+`@ankraai` on the PR to get a fix (`ankra-ai-gateway`). `ankra application build start <application-id> --commit
 <full-sha> --wait` builds an application's image on Ankra's own builders when nothing else can
 (behind the `platform_builds` grant, 404 while off); it replaces the image build, not the pipeline.
 
@@ -571,7 +572,7 @@ get a fix PR (`ankra-ai-gateway`). `ankra application build start <application-i
 - **Ankra Pipelines for every repository Ankra can reach — application or not.** Zero runs, a
   skipped run, an unapproved definition and a dead GitHub Actions budget are all one- or
   two-command fixes on the Ankra side. None of them is a reason to write a workflow.
-- **Never write a `.github/workflows` or `.gitlab-ci.yml` CI file for a repository Ankra can run.**
+- **Add a `.github/workflows` or `.gitlab-ci.yml` CI file beside the pipeline only when the user asks for one.**
   The manual pattern ([reference.md](reference.md) §C) exists only for a repository on a provider
   Ankra has no credential or App for — and a PR that uses it says so in its description. For a
   registered application it is never a fallback: it forks the deploy contract away from the scans,

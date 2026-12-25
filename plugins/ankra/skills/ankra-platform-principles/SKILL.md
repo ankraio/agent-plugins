@@ -30,8 +30,8 @@ URL answering over valid TLS, and the exact rollback command (redeploy the previ
 
 **Cross-cutting rules on every path:**
 
-- The `ankra` CLI for every cluster interaction, reads included - never `kubectl` or `helm`. If the
-  CLI has no command for it, report the gap and stop.
+- The `ankra` CLI for every cluster interaction, reads included, unless the user
+  asks for `kubectl` or `helm`. If the CLI has no command for it, say so and ask how to go on.
 - Traefik for ingress, not ingress-nginx. The Ankra engine reconciles, not Argo CD.
 - Demos and previews are public https URLs on the ankra.cc preview domain (or the organisation's
   demo base domain), never a port-forward or a localhost link.
@@ -47,7 +47,7 @@ Route to the golden-path owner first, then to its detail skill.
 | Starting from nothing; "what do I do first" | `ankra-getting-started` | the paths, in its order |
 | "Deploy my app", "ship it", "get it live", a vibe-coded project, promotion, rollback, PR previews | `ankra-ship` | `ankra-applications` |
 | Registering an application, its registry, env secrets, deployments, auto-deploy, publishing it as an add-on | `ankra-applications` | `ankra-ship` |
-| "Set up CI", tests on every PR, slow, failing or out-of-budget GitHub Actions, a repository with no application, the approval gate, the merge train | `ankra-cicd` (Ankra Pipelines, never a `.github/workflows` file) | `ankra-ship` |
+| "Set up CI", tests on every PR, slow, failing or out-of-budget GitHub Actions, a repository with no application, the approval gate, the merge train | `ankra-cicd` (Ankra Pipelines) | `ankra-ship` |
 | Wiring an app to LiteLLM, Harbor, a database, an object store, an API; managed services | `ankra-app-integrations` | `ankra-sops-secrets` |
 | Moving a docker-compose, Dockerfile or Docker host into a cluster | `ankra-migrate` | `ankra-backups` |
 | The repository layout Ankra syncs; Git as the source of truth | `ankra-gitops` | `ankra-import-cluster` |
@@ -65,8 +65,7 @@ Route to the golden-path owner first, then to its detail skill.
 | Backup vaults, restore points, protecting or cloning a stack with its data | `ankra-backups` | |
 | Alerting and notification routing | `ankra-alerts-webhooks` | |
 | Something is broken right now | `ankra-troubleshooting` | `ankra-ai-agents` |
-| Publish a report, storyboard or static design preview on Ankra Pages | `ankra-pages` | |
-| Publish a page, report, deck, dashboard or static site | `ankra-pages` | `ankra-security` |
+| Publish a page, report, storyboard, deck, dashboard or static site on Ankra Pages, when the user asks | `ankra-pages` | `ankra-security` |
 | Permissions, tokens, RBAC, cluster access, hardening, CVEs, KEV and EPSS | `ankra-security` | `ankra-sops-secrets` |
 | AI models, MCP tools, agent runs, the AI board | `ankra-ai-agents` | `ankra-ai-gateway` |
 | Ask/Agent mode per Slack, Teams or SCM binding; AI review of PRs; fix PRs for failed runs | `ankra-ai-gateway` | `ankra-cicd` |
