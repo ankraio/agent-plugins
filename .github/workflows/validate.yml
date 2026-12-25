@@ -18,6 +18,8 @@ jobs:
           node-version: 22
       - name: Validate plugin
         run: node scripts/validate-template.mjs
+      - name: No wording the Claude plugin directory refuses
+        run: node scripts/plugin-wording.mjs --check
       - name: Check JSON manifests
         run: |
           for file in .cursor-plugin/marketplace.json plugins/*/.cursor-plugin/plugin.json plugins/*/mcp.json \

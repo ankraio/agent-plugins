@@ -1,2 +1,2 @@
-ankra-cli v0.99.0
-commit b2e58cdcf29b97ce61fbe245941165e359049b37
+ankra-cli v0.124.1
+commit 1cd2fd1babf62925aff09ad152ece797440d2e9c

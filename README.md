@@ -43,7 +43,9 @@ node scripts/validate-template.mjs
 
 Bump `version` in `plugins/ankra/.cursor-plugin/plugin.json` and `plugins/ankra/.claude-plugin/plugin.json` when the plugin content changes. The two stay equal; CI checks it. Claude Code users stay on a version until it changes, so a content change without a bump never reaches them.
 
-This also runs on its own: the **Sync from ankra-cli release** workflow (`.github/workflows/sync-from-cli.yml`) checks ankra-cli's latest stable release every morning. When it is newer than `plugins/ankra/SOURCE`, `scripts/sync-latest-release.sh` downloads that release's binary, verifies its checksum, regenerates the skills and commands, bumps the minor version and validates, and the workflow opens (or updates) a pull request from `sync/ankra-cli-release`. It uses only the repository's `GITHUB_TOKEN`. Run it by hand from the Actions tab, optionally with a `tag` or as a `dry_run`. The same script works locally without an installed `ankra`:
+The sync ends with `scripts/plugin-wording.mjs`. It leaves out or rewords the few passages a plugin may not carry (publishing without being asked, installing or updating the CLI, adding the skill pack) and fails when the CLI's text has changed under it, so read the new passage and update the script. **Validate** runs its `--check` on every pull request.
+
+This also runs on its own: the **Sync from ankra-cli release** workflow (`.github/workflows/sync-from-cli.yml`) checks ankra-cli's latest stable release every morning. When it is newer than `plugins/ankra/SOURCE.txt`, `scripts/sync-latest-release.sh` downloads that release's binary, verifies its checksum, regenerates the skills and commands, bumps the minor version and validates, and the workflow opens (or updates) a pull request from `sync/ankra-cli-release`. It uses only the repository's `GITHUB_TOKEN`. Run it by hand from the Actions tab, optionally with a `tag` or as a `dry_run`. The same script works locally without an installed `ankra`:
 
 ```bash
 scripts/sync-latest-release.sh            # latest stable release

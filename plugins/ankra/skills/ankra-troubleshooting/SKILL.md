@@ -205,7 +205,7 @@ containers only.
   chat. Report the key name and its state.
 - **Retry a transient failure, fix a deterministic one.** Repeatedly retrying a bad manifest just
   moves the failure later.
-- **Do not reach for `kubectl` or `helm`, for reads either.** Every read in this skill has an
+- **Use the `ankra` CLI before `kubectl` or `helm`, for reads too, unless the user asks for them.** Every read in this skill has an
   `ankra cluster` command (`get`, `describe`, `events`, `logs`, `top`, `metrics query`,
   `operations`), and `ankra cluster exec <pod> -n <namespace> -- <command>` runs one command in a
   container, such as a `psql` query in a database pod. Changes belong in the GitOps repo or
