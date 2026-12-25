@@ -11,7 +11,8 @@
             "authorizationUrl": "https://platform.ankra.app/oauth/authorize",
             "tokenUrl": "https://platform.ankra.app/oauth/token",
             "registrationUrl": "https://platform.ankra.app/oauth/register",
-            "client": { "mode": "dcr" }
+            "client": { "mode": "dcr" },
+            "baseScopes": ["mcp:read", "mcp:write"]
           }
         }
       }

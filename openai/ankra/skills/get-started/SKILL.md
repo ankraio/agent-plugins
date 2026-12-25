@@ -5,7 +5,7 @@ description: Check the Ankra connection and show what needs attention on the use
 
 # Get started with Ankra
 
-Ankra is a Kubernetes platform. This plugin works in the Ankra organisation the user picked when signing in, with the permissions of their own role there.
+Ankra builds, deploys and runs applications on Kubernetes. This plugin works in the Ankra organisation the user picked when signing in, with the permissions of their own role there.
 
 1. Call `get_organisation` and tell the user which organisation is connected.
 2. Call `list_clusters`. Name each cluster and whether it is online.

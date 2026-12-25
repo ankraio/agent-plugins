@@ -8,7 +8,7 @@
   "suggestedPrompts": [
     "Which of my Ankra clusters need attention, and why?",
     "Find out why the last deploy of my application failed",
-    "List the critical CVEs on my clusters and which add-on updates fix them"
+    "List the critical CVEs on my clusters and the add-ons with a security update"
   ],
   "author": {
     "name": "Ankra",

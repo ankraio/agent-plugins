@@ -6,7 +6,7 @@ The plugin gives the agent three things:
 
 - **The Ankra MCP server.** Live access to your clusters, workloads, logs, metrics, alerts, stacks, applications and pipelines, plus the actions your token allows.
 - **Agent skills.** Ankra's own guidance for clusters, stacks and Helm addons, GitOps, CI/CD, secrets, DNS and TLS, observability, security and troubleshooting. The agent loads the one that matches the task.
-- **Slash commands.** Guided entry points for the common jobs.
+- **Slash commands.** Guided entry points for the common jobs, in Cursor and Claude Code.
 
 You need an Ankra account. Sign up at [ankra.ai](https://ankra.ai).
 
