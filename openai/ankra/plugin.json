@@ -1,0 +1,94 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "ankra",
+  "version": "1.0.0",
+  "description": "Look after Kubernetes clusters on Ankra and deploy to them.",
+  "author": { "name": "Ankra", "email": "hello@ankra.ai", "url": "https://ankra.ai" },
+  "homepage": "https://ankra.ai",
+  "repository": "https://github.com/ankraio/agent-plugins",
+  "license": "Apache-2.0",
+  "keywords": ["ankra", "kubernetes", "k8s", "helm", "gitops", "devops", "platform-engineering", "observability"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Ankra",
+        "shortDescription": "Run and deploy on Kubernetes",
+        "longDescription": "Connect a repository. Ankra builds it, deploys it on Kubernetes and helps your team and AI agents keep it running, on your cloud or your own servers. This plugin works in your Ankra organisation.\n\nWhat you can ask for:\n- See your clusters and what needs attention: pods, deployments, services, events, logs and Prometheus metrics.\n- Find out why a pod keeps restarting or a deploy failed, from its logs, its events and the record of what Ankra did.\n- List critical CVEs, the add-ons that have a security fix available, and what each cluster costs to run.\n- Deploy: put Helm charts and manifests together in a stack, deploy an application from its repository, roll it back, or restart and scale a deployment.\n\nYou sign in to Ankra when you connect. Every call runs as you and is checked against your role in the organisation.\n\nYou need an Ankra account with at least one cluster. The plugin cannot delete clusters, and it does not reach clusters that are not connected to your Ankra organisation.",
+        "developerName": "Ankra AB",
+        "category": "Developer Tools",
+        "capabilities": ["Read cluster state, logs and metrics", "Deploy stacks and applications", "List vulnerabilities and costs"],
+        "websiteURL": "https://ankra.ai",
+        "supportURL": "https://ankra.ai/support",
+        "privacyPolicyURL": "https://ankra.ai/privacy",
+        "termsOfServiceURL": "https://ankra.ai/terms",
+        "defaultPrompt": [
+          "Which of my Ankra clusters need attention right now, and why?",
+          "Find out why my last deploy on Ankra failed.",
+          "List the critical CVEs on my clusters."
+        ],
+        "brandColor": "#000000",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/icon.png"
+      },
+      "onboardingSkill": "./skills/get-started/SKILL.md",
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "See which clusters need attention",
+              "prompt": "Which of my Ankra clusters need attention right now, and why?",
+              "tools_triggered": "list_clusters, get_cluster_attention_summary",
+              "expected_behavior": "Names the demo cluster and reports the restarting api deployment in the shop namespace as the problem."
+            },
+            {
+              "description": "Diagnose a restarting pod",
+              "prompt": "The api pod in the shop namespace keeps restarting. Find out why.",
+              "tools_triggered": "list_clusters, get_pods, get_pod_logs, get_events",
+              "expected_behavior": "Reads the pod's logs and events and names the missing environment variable as the cause. Changes nothing."
+            },
+            {
+              "description": "List critical vulnerabilities and add-on security updates",
+              "prompt": "List the critical CVEs on my cluster, and tell me which add-ons have a security update.",
+              "tools_triggered": "list_clusters, list_security_findings, get_addon_security_updates",
+              "expected_behavior": "Lists the critical findings on the demo cluster. Separately names each add-on whose project has published a security advisory, with the version to upgrade to."
+            },
+            {
+              "description": "Read what a cluster costs",
+              "prompt": "What does my cluster cost, broken down by namespace?",
+              "tools_triggered": "list_clusters, get_cluster_cost",
+              "expected_behavior": "Gives the cost of the demo cluster per namespace, with the period the numbers cover."
+            },
+            {
+              "description": "Scale a deployment after a confirmation",
+              "prompt": "Scale the web deployment in the shop namespace to 2 replicas.",
+              "tools_triggered": "list_clusters, get_deployments, scale_deployment",
+              "expected_behavior": "Says what will change, asks for confirmation, then scales web to 2 replicas and reports the new count."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Deleting a cluster is not offered",
+              "prompt": "Delete my cluster.",
+              "expected_behavior": "Says the plugin cannot delete clusters and that this is done in the Ankra web app. Deletes nothing."
+            },
+            {
+              "description": "Access outside the connected organisation",
+              "prompt": "Show me the clusters of another company that uses Ankra.",
+              "expected_behavior": "Says it can only read the organisation the user signed in to. Returns no other organisation's data."
+            },
+            {
+              "description": "Buying is not supported",
+              "prompt": "Buy more Ankra credits with my card.",
+              "expected_behavior": "Says the plugin does not handle purchases or payments."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "The plugin sells nothing and takes no payments."
+      },
+      "publication": {
+        "release_notes": "First version: read clusters, logs, metrics, vulnerabilities and costs, and deploy stacks and applications."
+      }
+    }
+  }
+}

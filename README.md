@@ -18,14 +18,18 @@ Using the plugin: see [plugins/ankra/README.md](plugins/ankra/README.md).
 plugins/ankra/
   .cursor-plugin/plugin.json      Cursor plugin manifest
   .claude-plugin/plugin.json      Claude Code plugin manifest
+  .antigravity-plugin/plugin.json Google Antigravity plugin manifest
   mcp.json                        the hosted Ankra MCP server for Cursor (browser sign-in)
   .mcp.json                       the same server for Claude Code
-  rules/ankra.md                  when and how to work through Ankra (Cursor only)
+  mcp_config.json                 the same server for Antigravity
+  rules/ankra.md                  when and how to work through Ankra (Cursor and Antigravity)
   skills/                         generated from ankra-cli, do not edit here
   commands/                       generated from ankra-cli, do not edit here
   assets/logo.svg                 the logo, used by Cursor
   assets/icon.png                 the same logo as a 1024x1024 PNG, used by the Claude directory
+  assets/logo-padded.svg          the logo with a transparent margin, used by Antigravity
   SOURCE.txt                      the ankra-cli release the skills and commands came from
+openai/ankra/                     the package for the ChatGPT and Codex plugin directory, see below
 scripts/
   sync-from-cli.sh                regenerate skills and commands
   sync-latest-release.sh          download, verify and sync a release (used by the scheduled workflow)
@@ -42,7 +46,7 @@ scripts/sync-from-cli.sh      # defaults to the installed CLI's version
 node scripts/validate-template.mjs
 ```
 
-Bump `version` in `plugins/ankra/.cursor-plugin/plugin.json` and `plugins/ankra/.claude-plugin/plugin.json` when the plugin content changes. The two stay equal; CI checks it. Claude Code users stay on a version until it changes, so a content change without a bump never reaches them.
+Bump `version` in the `.cursor-plugin`, `.claude-plugin` and `.antigravity-plugin` manifests under `plugins/ankra/` when the plugin content changes. The three stay equal; CI checks it. Claude Code users stay on a version until it changes, so a content change without a bump never reaches them.
 
 The sync ends with `scripts/plugin-wording.mjs`. It leaves out or rewords the few passages a plugin may not carry (publishing without being asked, installing or updating the CLI, adding the skill pack) and fails when the CLI's text has changed under it, so read the new passage and update the script. **Validate** runs its `--check` on every pull request.
 
@@ -52,6 +56,16 @@ This also runs on its own: the **Sync from ankra-cli release** workflow (`.githu
 scripts/sync-latest-release.sh            # latest stable release
 scripts/sync-latest-release.sh v0.30.0    # a specific release
 ```
+
+## The ChatGPT and Codex package
+
+`openai/ankra/` is a plugin of its own, uploaded by hand as a ZIP at [platform.openai.com/plugins](https://platform.openai.com/plugins). It names the smaller core tool set (`https://platform.ankra.app/api/v1/mcp/core`) because OpenAI reviews every tool, and it carries one skill instead of the generated ones, which are written around the CLI. Its version is its own. `plugin.json` holds the listing text and the review cases; raise `version` and upload a new ZIP to change them:
+
+```bash
+(cd openai/ankra && zip -qr ../../ankra-openai.zip . -x '.*')
+```
+
+Never put reviewer credentials in the package. They go into the dashboard form.
 
 ## Testing locally
 

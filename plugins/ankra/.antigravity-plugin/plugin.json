@@ -1,0 +1,33 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "ankra",
+  "displayName": "Ankra",
+  "version": "0.11.0",
+  "description": "Build, ship and operate Kubernetes with Ankra: clusters, stacks, Helm add-ons, GitOps, CI/CD, logs, security and cost, with your own Ankra sign-in.",
+  "logo": "assets/logo-padded.svg",
+  "suggestedPrompts": [
+    "Which of my Ankra clusters need attention, and why?",
+    "Find out why the last deploy of my application failed",
+    "List the critical CVEs on my clusters and the add-ons with a security update"
+  ],
+  "author": {
+    "name": "Ankra",
+    "email": "hello@ankra.ai",
+    "url": "https://ankra.ai"
+  },
+  "homepage": "https://docs.ankra.ai/integrations/agent-skills",
+  "repository": "https://github.com/ankraio/agent-plugins",
+  "license": "Apache-2.0",
+  "keywords": [
+    "ankra",
+    "kubernetes",
+    "k8s",
+    "helm",
+    "gitops",
+    "devops",
+    "platform-engineering",
+    "ci-cd",
+    "observability",
+    "mcp"
+  ]
+}

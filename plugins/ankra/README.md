@@ -1,12 +1,12 @@
-# Ankra for Cursor and Claude Code
+# Ankra for Cursor, Claude Code and Google Antigravity
 
-Build, ship and operate Kubernetes with [Ankra](https://ankra.ai) from Cursor or Claude Code.
+Build, ship and operate Kubernetes with [Ankra](https://ankra.ai) from Cursor, Claude Code or Google Antigravity.
 
 The plugin gives the agent three things:
 
 - **The Ankra MCP server.** Live access to your clusters, workloads, logs, metrics, alerts, stacks, applications and pipelines, plus the actions your token allows.
 - **Agent skills.** Ankra's own guidance for clusters, stacks and Helm addons, GitOps, CI/CD, secrets, DNS and TLS, observability, security and troubleshooting. The agent loads the one that matches the task.
-- **Slash commands.** Guided entry points for the common jobs.
+- **Slash commands.** Guided entry points for the common jobs, in Cursor and Claude Code.
 
 You need an Ankra account. Sign up at [ankra.ai](https://ankra.ai).
 
@@ -73,6 +73,13 @@ ankra tokens create cursor --scopes mcp:read,mcp:write  # read and write
 ```
 
 Keep the token out of project files that are committed. A token is bound to the organisation that was selected when it was created.
+
+## Setup in Google Antigravity
+
+1. Install the plugin. Until it is in the Antigravity Marketplace, install it from a clone of [this repository](https://github.com/ankraio/agent-plugins): `agy plugin install ./plugins/ankra`.
+2. The first time the `ankra` MCP server connects, Antigravity opens a browser window. Sign in to Ankra and pick the organisation the agent should work in.
+
+Ask the agent "which Ankra clusters do I have?" to check the connection.
 
 ## Slash commands
 

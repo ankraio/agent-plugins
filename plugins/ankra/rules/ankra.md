@@ -1,6 +1,7 @@
 ---
 description: Use for Kubernetes work on Ankra - clusters, deploying or shipping an application, Helm charts and addons, stacks, GitOps, CI/CD pipelines, ingress, DNS and TLS, secrets, monitoring, security findings, or troubleshooting a failing workload
 alwaysApply: false
+trigger: model_decision
 ---
 
 # Kubernetes through Ankra
