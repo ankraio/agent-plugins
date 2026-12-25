@@ -23,7 +23,8 @@ plugins/ankra/
   rules/ankra.md                  when and how to work through Ankra (Cursor only)
   skills/                         generated from ankra-cli, do not edit here
   commands/                       generated from ankra-cli, do not edit here
-  assets/logo.svg
+  assets/logo.svg                 the logo, used by Cursor
+  assets/icon.png                 the same logo as a 1024x1024 PNG, used by the Claude directory
   SOURCE.txt                      the ankra-cli release the skills and commands came from
 scripts/
   sync-from-cli.sh                regenerate skills and commands
