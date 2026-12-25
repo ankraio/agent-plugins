@@ -71,8 +71,8 @@ chmod +x "$bin/ankra"
 
 PATH="$bin:$PATH" "$root/scripts/sync-from-cli.sh" "$tag"
 
-# Every content sync is a new plugin release: bump the minor version in both
-# manifests. Claude Code keeps users on a version until it changes, so a sync
+# Every content sync is a new plugin release: bump the minor version in every
+# manifest. Claude Code keeps users on a version until it changes, so a sync
 # that bumped only the Cursor manifest would never reach them.
 node -e '
 const fs = require("fs");
@@ -85,7 +85,8 @@ files.forEach((file, index) => {
   fs.writeFileSync(file, JSON.stringify(manifests[index], null, 2) + "\n");
 });
 console.log(`plugin version ${version}`);
-' "$plugin/.cursor-plugin/plugin.json" "$plugin/.claude-plugin/plugin.json"
+' "$plugin/.cursor-plugin/plugin.json" "$plugin/.claude-plugin/plugin.json" \
+	"$plugin/.antigravity-plugin/plugin.json"
 
 (cd "$root" && node scripts/validate-template.mjs)
 output changed true
