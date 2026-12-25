@@ -14,7 +14,7 @@ You need an Ankra account. Sign up at [ankra.ai](https://ankra.ai).
 
 Some of what this plugin reaches passes your request to **Ankra AI**, a separate AI model service run by **Ankra AB**, and returns the answer Ankra AI writes instead of one your own assistant writes:
 
-- the MCP tool `dispatch_subworker`, which hands a task to an Ankra AI agent;
+- the MCP tool `start_ticket_coding_agent`, which hands a ticket on your AI board to the Ankra AI coding agent;
 - Ankra's AI agents and `ankra chat` (the `ankra-ai-agents` skill);
 - the analysis Ankra AI writes when an alert fires, which the alert and investigation tools return.
 
@@ -36,7 +36,7 @@ Ankra AB runs these addresses beside `ankra.ai`:
 1. Install the plugin from a terminal:
 
    ```sh
-   claude plugin install ankra --marketplace ankraio/agent-plugins
+   claude plugin install ankra@anthropic-plugin-directory
    ```
 
 2. Start `claude`, run `/mcp`, pick `ankra` and choose **Authenticate**. Sign in to Ankra in the browser and pick the organisation the agent should work in.
