@@ -24,6 +24,13 @@ Ankra AI's model calls go through Ankra's AI sub-processors, OpenRouter (routing
 
 The MCP server receives what the agent passes to its tools. With the Ankra CLI installed, `ankra exec` sends your worktree, without ignored files, to your organisation's Ankra Workspace and runs a command there, and `ankra pages deploy` and `ankra canvas publish` publish the files you name. The skills tell the agent to ask you before the first `ankra exec` and to publish only when you ask.
 
+### Where your sign-in goes
+
+Ankra AB runs these addresses beside `ankra.ai`:
+
+- **`platform.ankra.app`** is the Ankra platform. The MCP server and the Ankra CLI connect to it, and it is where your Ankra sign-in or token goes.
+- **`<site>.ankra.page`** serves the pages you publish with Ankra Pages. When you ask the agent to read a password-protected page, that site gets the page's password. It never gets your Ankra token.
+
 ## Setup in Claude Code
 
 1. Install the plugin from a terminal:
