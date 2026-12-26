@@ -182,7 +182,7 @@ Read what comes next before running it:
   change a robot. The secret is new, the login changes when moving between one project and
   several, and whatever logs in with the old one stops working. Say so before running it, and
   update its consumers straight after.
-- **Over MCP or in chat**, `list_registry_robots` reads robots and `update_registry_robot_projects`
+- **In Ankra's chat, or on its full MCP address**, `list_registry_robots` reads robots and `update_registry_robot_projects`
   changes them in place only. It never replaces a robot, so a secret never reaches a model: it
   answers the command for a person to run. Do not try to work around that.
 - Google Artifact Registry robots cannot be changed this way yet.

@@ -437,8 +437,8 @@ kubectl, deploys, the Ankra agent and controllers pause until the server is back
 about 2.5 minutes for the whole step; say "a few minutes"). Ankra snapshots etcd on the node, drains
 it, changes the type and waits for Ready. `set-instance-type` refuses it before sending anything
 unless `--accept-api-downtime` is given (CLI v0.49.0+); the API answers 409 without
-`"accept_api_downtime": true`, and the MCP tool `change_control_plane` takes the same
-`accept_api_downtime` argument. Tell the user about the downtime and get their explicit go-ahead
+`"accept_api_downtime": true`, and the tool `change_control_plane` on Ankra's full MCP address
+takes the same `accept_api_downtime` argument. Tell the user about the downtime and get their explicit go-ahead
 before setting it, and offer scaling to three controllers first as the no-downtime alternative. The
 portal asks for the same acceptance with **Resize with API downtime**. The resize refuses to start
 while another cluster operation runs (a scheduled etcd snapshot, an upgrade); retry once it ends.
