@@ -2,7 +2,7 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "ankra",
   "displayName": "Ankra",
-  "version": "0.11.0",
+  "version": "0.11.1",
   "description": "Build, ship and operate Kubernetes with Ankra: clusters, stacks, Helm add-ons, GitOps, CI/CD, logs, security and cost, with your own Ankra sign-in.",
   "logo": "assets/logo-padded.svg",
   "suggestedPrompts": [

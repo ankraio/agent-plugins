@@ -18,6 +18,7 @@ Using the plugin: see [plugins/ankra/README.md](plugins/ankra/README.md).
 plugins/ankra/
   .cursor-plugin/plugin.json      Cursor plugin manifest
   .claude-plugin/plugin.json      Claude Code plugin manifest
+  .claude-plugin/icon.png         the logo as a 1024x1024 PNG, used by the Claude directory
   .antigravity-plugin/plugin.json Google Antigravity plugin manifest
   mcp.json                        the hosted Ankra MCP server for Cursor (browser sign-in)
   .mcp.json                       the same server for Claude Code
@@ -26,7 +27,6 @@ plugins/ankra/
   skills/                         generated from ankra-cli, do not edit here
   commands/                       generated from ankra-cli, do not edit here
   assets/logo.svg                 the logo, used by Cursor
-  assets/icon.png                 the same logo as a 1024x1024 PNG, used by the Claude directory
   assets/logo-padded.svg          the logo with a transparent margin, used by Antigravity
   SOURCE.txt                      the ankra-cli release the skills and commands came from
 openai/ankra/                     the package for the ChatGPT and Codex plugin directory, see below
