@@ -113,9 +113,10 @@ const rewordings = [
   },
 ];
 
-// Tools the core set does not have. A file that names one has to say that it is
-// on the full MCP address, or Claude is told to use a tool it was not given.
-// Take a tool off this list once it is in coreTools (ankraio/cluster,
+// Tools the core set does not have. A paragraph that names one has to say that
+// it is on the full MCP address, or Claude is told to use a tool it was not
+// given. The list is kept by hand: add a tool when a skill starts to name
+// another one the core set lacks. Take a tool off this list once it is in coreTools (ankraio/cluster,
 // go/internal/mcpserverapi/coretools.go).
 const fullAddressOnly = ["list_registry_robots", "update_registry_robot_projects", "change_control_plane",
   "set_cluster_agent_auto_upgrade", "upgrade_cluster_agent", "start_ticket_coding_agent"];
@@ -156,7 +157,8 @@ for (const entry of readdirSync(plugin, { recursive: true, withFileTypes: true }
     if (match) problems.push(`${relative(plugin, path)}: ${reason}: ${match[0]}`);
   }
   for (const tool of fullAddressOnly) {
-    if (text.includes(`\`${tool}\``) && !/full\s+MCP\s+address/.test(text)) {
+    const named = new RegExp(`\\b${tool}\\b`);
+    if (text.split(/\n\s*\n/).some((paragraph) => named.test(paragraph) && !/full\s+MCP\s+address/.test(paragraph))) {
       problems.push(`${relative(plugin, path)}: names ${tool}, which the address in .mcp.json does not have`);
     }
   }
