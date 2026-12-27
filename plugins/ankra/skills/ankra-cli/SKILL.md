@@ -235,8 +235,9 @@ ankra cluster agent upgrade --version 2.1.1247 --allow-downgrade   # roll back o
 The fleet rollout upgrades every online agent that has not opted out, as soon as the cluster has
 no write execution running; it knows nothing about your freeze windows, so disable it ahead of
 one and enable it after. Each switch is recorded in the audit log (`set_agent_auto_upgrade`, with the
-previous value and your `--reason`), so say why. The MCP twins are `get_cluster_agent_status`, `set_cluster_agent_auto_upgrade`
-and `upgrade_cluster_agent` (which takes the same `version` / `allow_downgrade`).
+previous value and your `--reason`), so say why. Over MCP, `get_cluster_agent_status` reads the same, and Ankra's
+full MCP address adds `set_cluster_agent_auto_upgrade` and `upgrade_cluster_agent` (which takes the same
+`version` / `allow_downgrade`).
 
 `agent upgrade` without `--version` installs the newer of the release the agent runs and the latest
 stable one, so it never moves an agent backwards (a release candidate is re-rendered where it is).

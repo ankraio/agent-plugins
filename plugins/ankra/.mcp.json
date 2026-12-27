@@ -2,7 +2,7 @@
   "mcpServers": {
     "ankra": {
       "type": "http",
-      "url": "https://platform.ankra.app/api/v1/mcp"
+      "url": "https://platform.ankra.app/api/v1/mcp/core"
     }
   }
 }

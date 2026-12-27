@@ -14,7 +14,7 @@ You need an Ankra account. Sign up at [ankra.ai](https://ankra.ai).
 
 Some of what this plugin reaches passes your request to **Ankra AI**, a separate AI model service run by **Ankra AB**, and returns the answer Ankra AI writes instead of one your own assistant writes:
 
-- the MCP tool `start_ticket_coding_agent`, which hands a ticket on your AI board to the Ankra AI coding agent;
+- the tool `start_ticket_coding_agent` on Ankra's full MCP address, which hands a ticket on your AI board to the Ankra AI coding agent;
 - Ankra's AI agents and `ankra chat` (the `ankra-ai-agents` skill);
 - the analysis Ankra AI writes when an alert fires, which the alert and investigation tools return.
 
@@ -41,6 +41,8 @@ Ankra AB runs these addresses beside `ankra.ai`:
 
 2. Start `claude`, run `/mcp`, pick `ankra` and choose **Authenticate**. Sign in to Ankra in the browser and pick the organisation the agent should work in.
 3. Optional, recommended: install the Ankra CLI yourself, as in the Cursor steps below. The plugin never installs or updates it for you: when the CLI is missing or too old, the agent says so and links the install page.
+
+In Claude the plugin connects Ankra's [core tool set](https://docs.ankra.ai/platform/mcp-server#the-core-tool-set), the same address as the Ankra connector. For every Ankra tool, add the full address yourself: `claude mcp add --transport http ankra-full https://platform.ankra.app/api/v1/mcp`. Cursor and Antigravity connect to the full address.
 
 Ask the agent "which Ankra clusters do I have?" to check the connection. In Claude Code the slash commands below carry the plugin's prefix, for example `/ankra:ankra-triage`.
 

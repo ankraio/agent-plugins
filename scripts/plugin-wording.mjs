@@ -93,7 +93,33 @@ const rewordings = [
     from: "report that gap and stop; do not suggest `kubectl` in its place.",
     to: "say so and ask the user how to go on.",
   },
+  // In Claude the plugin connects the core tool set (.mcp.json), which is the
+  // address of Ankra's listed connector: the directory links the two only when
+  // they match. A tool outside that set is named with the address that has it.
+  {
+    file: "skills/ankra-app-integrations/SKILL.md",
+    from: "- **Over MCP or in chat**, `list_registry_robots` reads robots",
+    to: "- **In Ankra's chat, or on its full MCP address**, `list_registry_robots` reads robots",
+  },
+  {
+    file: "skills/ankra-cloud-clusters/SKILL.md",
+    from: "and the MCP tool `change_control_plane` takes the same\n`accept_api_downtime` argument.",
+    to: "and the tool `change_control_plane` on Ankra's full MCP address\ntakes the same `accept_api_downtime` argument.",
+  },
+  {
+    file: "skills/ankra-cli/SKILL.md",
+    from: "The MCP twins are `get_cluster_agent_status`, `set_cluster_agent_auto_upgrade`\nand `upgrade_cluster_agent` (which takes the same `version` / `allow_downgrade`).",
+    to: "Over MCP, `get_cluster_agent_status` reads the same, and Ankra's\nfull MCP address adds `set_cluster_agent_auto_upgrade` and `upgrade_cluster_agent` (which takes the same\n`version` / `allow_downgrade`).",
+  },
 ];
+
+// Tools the core set does not have. A paragraph that names one has to say that
+// it is on the full MCP address, or Claude is told to use a tool it was not
+// given. The list is kept by hand: add a tool when a skill starts to name
+// another one the core set lacks. Take a tool off this list once it is in coreTools (ankraio/cluster,
+// go/internal/mcpserverapi/coretools.go).
+const fullAddressOnly = ["list_registry_robots", "update_registry_robot_projects", "change_control_plane",
+  "set_cluster_agent_auto_upgrade", "upgrade_cluster_agent", "start_ticket_coding_agent"];
 
 const refused = [
   [/page-handoff/, "publishes work the user did not ask to publish"],
@@ -129,6 +155,12 @@ for (const entry of readdirSync(plugin, { recursive: true, withFileTypes: true }
   for (const [pattern, reason] of refused) {
     const match = text.match(pattern);
     if (match) problems.push(`${relative(plugin, path)}: ${reason}: ${match[0]}`);
+  }
+  for (const tool of fullAddressOnly) {
+    const named = new RegExp(`\\b${tool}\\b`);
+    if (text.split(/\n\s*\n/).some((paragraph) => named.test(paragraph) && !/full\s+MCP\s+address/.test(paragraph))) {
+      problems.push(`${relative(plugin, path)}: names ${tool}, which the address in .mcp.json does not have`);
+    }
   }
 }
 
