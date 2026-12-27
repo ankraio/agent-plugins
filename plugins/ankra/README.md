@@ -8,7 +8,7 @@ The plugin gives the agent three things:
 - **Agent skills.** Ankra's own guidance for clusters, stacks and Helm addons, GitOps, CI/CD, secrets, DNS and TLS, observability, security and troubleshooting. The agent loads the one that matches the task.
 - **Slash commands.** Guided entry points for the common jobs, in Cursor and Claude Code.
 
-You need an Ankra account. Sign up at [ankra.ai](https://ankra.ai).
+You need an Ankra account. If you have none, create one in the browser window that opens when the agent first connects.
 
 ## Ankra AI writes some answers
 
@@ -39,7 +39,7 @@ Ankra AB runs these addresses beside `ankra.ai`:
    claude plugin install ankra@anthropic-plugin-directory
    ```
 
-2. Start `claude`, run `/mcp`, pick `ankra` and choose **Authenticate**. Sign in to Ankra in the browser and pick the organisation the agent should work in.
+2. Start `claude`, run `/mcp`, pick `ankra` and choose **Authenticate**. Sign in to Ankra in the browser, or create an account there, and pick the organisation the agent should work in.
 3. Optional, recommended: install the Ankra CLI yourself, as in the Cursor steps below. The plugin never installs or updates it for you: when the CLI is missing or too old, the agent says so and links the install page.
 
 In Claude the plugin connects Ankra's [core tool set](https://docs.ankra.ai/platform/mcp-server#the-core-tool-set), the same address as the Ankra connector. For every Ankra tool, add the full address yourself: `claude mcp add --transport http ankra-full https://platform.ankra.app/api/v1/mcp`. Cursor and Antigravity connect to the full address.
@@ -49,7 +49,7 @@ Ask the agent "which Ankra clusters do I have?" to check the connection. In Clau
 ## Setup in Cursor
 
 1. Install the plugin from the Cursor Marketplace.
-2. The first time the `ankra` MCP server connects, Cursor opens a browser window. Sign in to Ankra and pick the organisation the agent should work in. If the server shows as off, turn it on under **Cursor Settings > MCP**.
+2. The first time the `ankra` MCP server connects, Cursor opens a browser window. Sign in to Ankra, or create an account there, and pick the organisation the agent should work in. If the server shows as off, turn it on under **Cursor Settings > MCP**.
 3. Optional, recommended: install the Ankra CLI yourself. The skills use it for many operations. Follow the [installation instructions](https://docs.ankra.ai/integrations/ankra-cli#installation), then sign in with `ankra login`.
 
 Ask the agent "which Ankra clusters do I have?" to check the connection.
@@ -79,7 +79,7 @@ Keep the token out of project files that are committed. A token is bound to the 
 ## Setup in Google Antigravity
 
 1. Install the plugin. Until it is in the Antigravity Marketplace, install it from a clone of [this repository](https://github.com/ankraio/agent-plugins): `agy plugin install ./plugins/ankra`.
-2. The first time the `ankra` MCP server connects, Antigravity opens a browser window. Sign in to Ankra and pick the organisation the agent should work in.
+2. The first time the `ankra` MCP server connects, Antigravity opens a browser window. Sign in to Ankra, or create an account there, and pick the organisation the agent should work in.
 
 Ask the agent "which Ankra clusters do I have?" to check the connection.
 
