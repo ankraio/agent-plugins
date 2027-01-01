@@ -158,6 +158,10 @@ ankra alerts routes create --destination-id <id> \
   degraded, AND/OR conditions) are authored in the portal under **Alerts** or with
   `ankra alerts rules create -f alert.yaml` (the platform's create body, YAML or JSON).
   `ankra alerts rules list|get|update|delete` manage them (alerts.manage to change one);
+  `ankra alerts rules test <id>` sends a real test of one alert to every place it sends to
+  and says what each place answered (alerts.manage; it asks first, `--yes` in a script, and
+  exits non-zero when a place did not accept it), and with `--last` sends nothing and reads
+  the last test Ankra has on record (alerts.read);
   `ankra alerts rules disable <id>` mutes one and keeps its history (alerts.write), and
   `ankra alerts triggers acknowledge|snooze <alert-id> <trigger-id>` act on one firing.
 - **Silences on a cluster's own Alertmanager** (kube-prometheus-stack or the Alertmanager
@@ -175,13 +179,18 @@ ankra alerts routes create --destination-id <id> \
   notifier posts to `<platform>/webhooks/alerts/<credential-id>` with the token as a Bearer
   `Authorization` header (or `X-Ankra-Alert-Token`). `create` prints the webhook URL and the token
   once; `--token-file` writes the token to a new 0600 file instead, so it never reaches a terminal.
-  A rebind moves the cluster pin or scope without touching the token:
+  A rebind moves the cluster pin or scope without touching the token. When a token leaked, use
+  `rotate`, never a second credential: a rotate keeps the alerts and their settings, a new
+  credential starts every alert over as a new one. The leaked token works until the overlap ends, so
+  give the notifier the new one and rotate with a short overlap, or with `--overlap-hours 0` when a
+  few refused alerts matter less than the leak:
 
 ```bash
 ankra alerts ingest-credentials create --name hel1-alertmanager --cluster prod --token-file ./ingest-token
 ankra alerts ingest-credentials list                      # a pin to a deleted cluster shows BROKEN
 ankra alerts ingest-credentials rebind <id> --cluster prod
 ankra alerts ingest-credentials rebind <id> --unpin --scope platform   # scope: cluster, platform, mixed
+ankra alerts ingest-credentials rotate <id> --token-file ./new-ingest-token   # old token accepted 24h more, or --overlap-hours 0 to 168
 ankra alerts ingest-credentials delete <id>               # revokes the token; asks first, --yes skips
 ```
 
