@@ -1,6 +1,14 @@
 # Ankra for Cursor, Claude Code and Google Antigravity
 
-Build, ship and operate Kubernetes with [Ankra](https://ankra.ai) from Cursor, Claude Code or Google Antigravity.
+Connect a repository. [Ankra](https://ankra.ai) builds it, deploys it on Kubernetes and helps your team and AI agents keep it running, on your cloud or your own servers. This plugin lets you do that from Claude, Cursor or Google Antigravity.
+
+## Three things to ask first
+
+- **You have no cluster yet:** "Start an Ankra playground for me. Before you start it, tell me what it costs and how long it lasts." A playground is a small Kubernetes cluster that Ankra runs for you. If you are new to Ankra, it is free for 24 hours and needs no card.
+- **You have code to put online:** "Put one of my GitHub repositories online with Ankra and give me its web address. Ask me which one."
+- **You already run clusters on Ankra:** "Look at my Ankra clusters and tell me which ones need attention, and why. Don't change anything."
+
+## What the plugin adds
 
 The plugin gives the agent three things:
 
