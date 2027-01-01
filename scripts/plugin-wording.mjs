@@ -164,6 +164,16 @@ for (const entry of readdirSync(plugin, { recursive: true, withFileTypes: true }
   }
 }
 
+// The Claude directory shows the first 500 characters of a description and drops
+// the rest, which cut off who runs Ankra AI in 0.12.2.
+const longestDescription = 500;
+for (const manifest of [".claude-plugin", ".cursor-plugin", ".antigravity-plugin"]) {
+  const { description } = JSON.parse(readFileSync(join(plugin, manifest, "plugin.json"), "utf8"));
+  if (description.length > longestDescription) {
+    problems.push(`${manifest}/plugin.json: the description has ${description.length} characters, and the Claude directory shows ${longestDescription}`);
+  }
+}
+
 if (problems.length > 0) {
   console.error(`plugin wording:\n- ${problems.join("\n- ")}`);
   process.exit(1);

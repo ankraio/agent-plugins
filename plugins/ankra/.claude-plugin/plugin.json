@@ -1,8 +1,8 @@
 {
   "name": "ankra",
   "displayName": "Ankra",
-  "version": "0.12.2",
-  "description": "Connect a repository. Ankra builds it, deploys it on Kubernetes and helps your team and AI agents keep it running, on your cloud or your own servers. Ask Claude to put your GitHub repository online, or which of your clusters need attention and why. New to Ankra? Ask for a playground, a small Kubernetes cluster we run for you, free for 24 hours with no card. Also covers Helm add-ons, GitOps, CI/CD, secrets, logs, security and cost. Some tools pass work to Ankra AI, a model service run by Ankra AB through OpenRouter and Groq; the README says which.",
+  "version": "0.12.3",
+  "description": "Connect a repository. Ankra builds it, deploys it on Kubernetes and helps your team and AI agents keep it running, on your cloud or your own servers. Ask Claude to put your GitHub repository online, or which of your clusters need attention and why. New to Ankra? Ask for a playground, a small Kubernetes cluster we run for you, free for 24 hours with no card. Some tools pass work to Ankra AI, a model service run by Ankra AB through OpenRouter and Groq; the README says which.",
   "author": {
     "name": "Ankra",
     "email": "hello@ankra.ai",
